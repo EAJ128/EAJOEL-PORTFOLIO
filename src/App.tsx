@@ -14,7 +14,7 @@ export default function App() {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   // Hardcoded profile avatar path from generate_image action
-  const developerAvatar = '/src/assets/images/EAJOEL.png';
+  const developerAvatar = '/images/EAJOEL.png';
 
   // Section observer on scroll to update active nav state
   useEffect(() => {
