@@ -21,3 +21,6 @@
 - VS Code
 - Figma
 - MySQL
+
+
+LINK - eajoel.vercel.app
