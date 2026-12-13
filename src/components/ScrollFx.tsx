@@ -2,7 +2,7 @@ import { ReactNode, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 
-/** Progress beam on scroll, plus a light and crosshair that follow the mouse and lock onto links and buttons. */
+/** Progress beam on scroll, plus a light that follows the mouse and a target lock on links and buttons. */
 export function ScrollLight() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 20 });
@@ -25,7 +25,7 @@ export function ScrollLight() {
       frame = 0;
       const l = light.current, r = reticle.current;
       if (!l || !r) return;
-      const target = document.elementFromPoint(x, y)?.closest('a, button, input, textarea');
+      const target = document.elementFromPoint(x, y)?.closest('a, button');
       const box = target?.getBoundingClientRect();
       const w = box ? box.width + 14 : 34;
       const h = box ? box.height + 14 : 34;
@@ -36,7 +36,8 @@ export function ScrollLight() {
       r.style.width = `${w}px`;
       r.style.height = `${h}px`;
       r.classList.toggle('locked', Boolean(box));
-      l.style.opacity = r.style.opacity = '1';
+      l.style.opacity = '1';
+      r.style.opacity = box ? '1' : '0'; // plain arrow unless over a button or link
     };
     const schedule = () => { if (seen && !frame) frame = requestAnimationFrame(draw); };
     const move = (e: PointerEvent) => { x = e.clientX; y = e.clientY; seen = true; schedule(); };
