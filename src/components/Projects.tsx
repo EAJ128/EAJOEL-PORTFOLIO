@@ -1,22 +1,22 @@
 import { useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Lock } from 'lucide-react';
 
-// Login page screenshots live in public/images/projects/
+// Project screenshots live in public/images/projects/
 const PROJECT_LINKS = [
-  { name: 'ORION', tag: 'Logistics & accessibility intelligence platform', url: 'https://orion-logistics-route.vercel.app/', image: '/images/projects/orion.jpg' },
-  { name: 'VEDHA MIND', tag: 'Web application', url: 'https://vedha-mind.vercel.app/', image: '/images/projects/vedha-mind.jpg' },
-  { name: 'PRODUCTIVE HUB', tag: 'DSA practice, reading, scheduling and workout tracking', url: 'https://eaj-productive-focus-hub.vercel.app/', image: '/images/projects/productive-hub.jpg' },
+  { name: 'ORION', tag: 'Finds better routes using weather conditions and keeps drivers safer', url: 'https://orion-logistics-route.vercel.app/', image: '/images/projects/orion.jpg' },
+  { name: 'VEDHA MIND', tag: 'Ayurvedic medicine patent and licensing help, with confidential research storage', url: 'https://vedha-mind.vercel.app/', image: '/images/projects/vedha-mind.jpg' },
+  { name: 'PRODUCTIVE HUB', tag: 'Tracks your workouts, reading and coding to keep each day productive', url: 'https://eaj-productive-focus-hub.vercel.app/', image: '/images/projects/productive-hub.jpg' },
 ];
 
 function Preview({ src, name }: { src: string; name: string }) {
   const [missing, setMissing] = useState(false);
   return missing ? (
-    <div className="aspect-video flex flex-col items-center justify-center gap-3 bg-slate-950 text-cyan-400 font-mono text-xs">
+    <div className="aspect-[2/1] flex flex-col items-center justify-center gap-3 bg-slate-950 text-cyan-400 font-mono text-xs">
       <Lock size={28} />
-      <span>{name} // LOGIN</span>
+      <span>{name} // PREVIEW</span>
     </div>
   ) : (
-    <img src={src} alt={`${name} login page`} onError={() => setMissing(true)} className="aspect-video w-full object-cover object-top" />
+    <img src={src} alt={`${name} screenshot`} onError={() => setMissing(true)} className="aspect-[2/1] w-full object-cover object-left-top" />
   );
 }
 
