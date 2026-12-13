@@ -105,7 +105,7 @@ export default function App() {
         />
 
         {/* Skills Section */}
-        <Reveal><Projects /></Reveal>
+        <Projects />
 
 
 
