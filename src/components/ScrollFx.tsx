@@ -1,18 +1,60 @@
-import { ReactNode } from 'react';
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { ReactNode, useEffect, useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 
-/** A light that travels across the page as you scroll, plus a progress beam on top. */
+/** Progress beam on scroll, plus a light and crosshair that follow the mouse and lock onto links and buttons. */
 export function ScrollLight() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 20 });
-  const top = useTransform(progress, [0, 1], ['10%', '90%']);
-  const left = useTransform(progress, [0, 0.25, 0.5, 0.75, 1], ['15%', '85%', '20%', '80%', '50%']);
-  const reduce = useReducedMotion();
+  const light = useRef<HTMLDivElement>(null);
+  const reticle = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    let x = 0, y = 0, frame = 0;
+    let seen = false;
+
+    const draw = () => {
+      frame = 0;
+      const l = light.current, r = reticle.current;
+      if (!l || !r) return;
+      const target = document.elementFromPoint(x, y)?.closest('a, button, input, textarea');
+      const box = target?.getBoundingClientRect();
+      const w = box ? box.width + 14 : 34;
+      const h = box ? box.height + 14 : 34;
+      const cx = box ? box.left + box.width / 2 : x;
+      const cy = box ? box.top + box.height / 2 : y;
+      l.style.transform = `translate(${x}px, ${y}px)`;
+      r.style.transform = `translate(${cx - w / 2}px, ${cy - h / 2}px)`;
+      r.style.width = `${w}px`;
+      r.style.height = `${h}px`;
+      r.classList.toggle('locked', Boolean(box));
+      l.style.opacity = r.style.opacity = '1';
+    };
+    const schedule = () => { if (seen && !frame) frame = requestAnimationFrame(draw); };
+    const move = (e: PointerEvent) => { x = e.clientX; y = e.clientY; seen = true; schedule(); };
+    const leave = () => {
+      seen = false;
+      if (light.current) light.current.style.opacity = '0';
+      if (reticle.current) reticle.current.style.opacity = '0';
+    };
+
+    window.addEventListener('pointermove', move);
+    window.addEventListener('scroll', schedule);
+    document.documentElement.addEventListener('pointerleave', leave);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('scroll', schedule);
+      document.documentElement.removeEventListener('pointerleave', leave);
+    };
+  }, []);
 
   return (
     <>
       <motion.div aria-hidden className="scroll-beam" style={{ scaleX: progress }} />
-      {!reduce && <motion.div aria-hidden className="scroll-light" style={{ top, left }} />}
+      <div aria-hidden className="cyber-grid" />
+      <div aria-hidden className="mouse-light" ref={light} />
+      <div aria-hidden className="reticle" ref={reticle} />
     </>
   );
 }
