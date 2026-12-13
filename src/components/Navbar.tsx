@@ -54,7 +54,7 @@ export default function Navbar({ activeSection, setActiveSection }: NavbarProps)
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
         <button onClick={() => scrollToSection('home')} className="cursor-pointer" aria-label="Back to top" id="nav-logo">
           <img src="/images/knight.png" alt="" className="h-12 w-auto knight-logo" />

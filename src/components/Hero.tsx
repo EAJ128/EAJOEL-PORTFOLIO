@@ -20,7 +20,7 @@ export default function Hero({ onExploreProjects, developerAvatar }: HeroProps) 
       {/* Cyber Grid Overlay */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f293708_1px,transparent_1px),linear-gradient(to_bottom,#1f293708_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 items-center relative z-10 w-full">
+      <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 items-center relative z-10 w-full">
         
         {/* Left Side: Dynamic Copy & Intro */}
         <div className="md:col-span-7 flex flex-col space-y-6 text-left" id="hero-left-col">
@@ -171,7 +171,7 @@ export default function Hero({ onExploreProjects, developerAvatar }: HeroProps) 
         </div>
 
         {/* Right Side: Professional Glassmorphic Profile Card */}
-        <div className="md:col-span-5 flex justify-center" id="hero-right-col">
+        <div className="md:col-span-5 flex justify-center md:justify-end" id="hero-right-col">
           <motion.div
             initial={{ opacity: 0, scale: 0.9, rotateY: 15 }}
             animate={{ opacity: 1, scale: 1, rotateY: 0 }}
