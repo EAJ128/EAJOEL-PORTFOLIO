@@ -1,6 +1,34 @@
 @import "tailwindcss";
 
 @theme {
+  --color-blue-300: var(--color-cyan-300);
+  --color-blue-400: var(--color-cyan-400);
+  --color-blue-500: var(--color-cyan-500);
+  --color-blue-600: var(--color-cyan-600);
+  --color-indigo-300: var(--color-cyan-300);
+  --color-indigo-400: var(--color-cyan-400);
+  --color-indigo-500: var(--color-cyan-500);
+  --color-indigo-600: var(--color-cyan-600);
+  --color-violet-300: var(--color-cyan-300);
+  --color-violet-400: var(--color-cyan-400);
+  --color-violet-500: var(--color-cyan-500);
+  --color-violet-600: var(--color-cyan-600);
+  --color-purple-300: var(--color-cyan-300);
+  --color-purple-400: var(--color-cyan-400);
+  --color-purple-500: var(--color-cyan-500);
+  --color-purple-600: var(--color-cyan-600);
+  --color-pink-300: var(--color-cyan-300);
+  --color-pink-400: var(--color-cyan-400);
+  --color-pink-500: var(--color-cyan-500);
+  --color-pink-600: var(--color-cyan-600);
+  --color-fuchsia-300: var(--color-cyan-300);
+  --color-fuchsia-400: var(--color-cyan-400);
+  --color-fuchsia-500: var(--color-cyan-500);
+  --color-fuchsia-600: var(--color-cyan-600);
+  --color-emerald-300: var(--color-cyan-300);
+  --color-emerald-400: var(--color-cyan-400);
+  --color-emerald-500: var(--color-cyan-500);
+  --color-emerald-600: var(--color-cyan-600);
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-display: "Space Grotesk", sans-serif;
@@ -37,7 +65,7 @@
 }
 
 .glow-violet {
-  box-shadow: 0 0 25px -5px rgba(139, 92, 246, 0.4);
+  box-shadow: 0 0 25px -5px rgba(6, 182, 212, 0.4);
 }
 
 /* Immersive UI Design Theme additions */
@@ -64,7 +92,7 @@
 .orb-2 {
   width: 400px;
   height: 400px;
-  background: #8b5cf6;
+  background: #06b6d4;
 }
 
 .text-gradient {
@@ -82,7 +110,7 @@
   height: 3px;
   z-index: 60;
   transform-origin: left;
-  background: linear-gradient(90deg, #00f0ff, #ff2bd6, #fcee0a);
+  background: linear-gradient(90deg, #0e7490, #00f0ff, #cffafe);
   box-shadow: 0 0 14px #00f0ff;
 }
 
@@ -117,7 +145,7 @@
   margin: -260px 0 0 -260px;
   z-index: 41;
   mix-blend-mode: screen;
-  background: radial-gradient(circle, rgba(0, 240, 255, 0.2), rgba(255, 43, 214, 0.08) 38%, transparent 68%);
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.2), rgba(0, 150, 255, 0.08) 38%, transparent 68%);
 }
 
 .reticle {
@@ -134,7 +162,7 @@
 }
 
 .reticle.locked {
-  --c: #ff2bd6;
+  --c: #cffafe;
 }
 
 .glass {
@@ -152,7 +180,7 @@
 }
 
 #cta-explore-projects {
-  background: #fcee0a;
+  background: #00f0ff;
   color: #05010f;
 }
 
@@ -164,10 +192,10 @@ h3 {
 }
 
 .text-gradient {
-  background-image: linear-gradient(90deg, #00f0ff, #ffffff 45%, #ff2bd6);
+  background-image: linear-gradient(90deg, #00f0ff, #cffafe 50%, #00f0ff);
 }
 
 h1.text-gradient,
 h1 .text-gradient {
-  filter: drop-shadow(2px 0 rgba(255, 43, 214, 0.55)) drop-shadow(-2px 0 rgba(0, 240, 255, 0.55));
+  filter: drop-shadow(2px 0 rgba(0, 150, 255, 0.45)) drop-shadow(-2px 0 rgba(0, 240, 255, 0.55));
 }
