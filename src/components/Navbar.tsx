@@ -55,8 +55,10 @@ export default function Navbar({ activeSection, setActiveSection }: NavbarProps)
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        {/* Spacer to keep nav centered */}
-        <div className="w-10 h-10" id="nav-logo-spacer" />
+        {/* Logo */}
+        <button onClick={() => scrollToSection('home')} className="cursor-pointer" aria-label="Back to top" id="nav-logo">
+          <img src="/images/knight.png" alt="" className="h-12 w-auto knight-logo" />
+        </button>
 
         {/* Desktop Navigation Items */}
         <div className="hidden md:flex items-center gap-1 glass p-1 rounded-full" id="desktop-nav-menu">

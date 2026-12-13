@@ -5,6 +5,7 @@ import Skills from './components/Skills';
 
 import Resume from './components/Resume';
 import Contact from './components/Contact';
+import { ScrollLight, Reveal } from './components/ScrollFx';
 import { motion, AnimatePresence } from 'motion/react';
 import { PERSONAL_INFO } from './data';
 import { ChevronUp, Cpu, Heart } from 'lucide-react';
@@ -28,7 +29,7 @@ export default function App() {
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
-          const top = el.offsetTop;
+          const top = el.getBoundingClientRect().top + window.scrollY;
           const height = el.offsetHeight;
           if (scrollPosition >= top && scrollPosition < top + height) {
             setActiveSection(section);
@@ -68,6 +69,8 @@ export default function App() {
   return (
     <div id="root-app-container" className="min-h-screen bg-zinc-950 text-zinc-300 font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
       
+      <ScrollLight />
+
       {/* Sleek sticky header Navbar */}
       <Navbar
         activeSection={activeSection}
@@ -84,15 +87,15 @@ export default function App() {
         />
 
         {/* Skills Section */}
-        <Skills />
+        <Reveal><Skills /></Reveal>
 
 
 
         {/* Credentials / CV Section */}
-        <Resume />
+        <Reveal><Resume /></Reveal>
 
         {/* Contact/Transmit outbox Section */}
-        <Contact />
+        <Reveal><Contact /></Reveal>
 
       </main>
 
