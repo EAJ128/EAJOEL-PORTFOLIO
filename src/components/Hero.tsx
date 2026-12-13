@@ -115,7 +115,8 @@ export default function Hero({ onExploreProjects, developerAvatar }: HeroProps) 
 
 
             <a
-              href="#resume"
+              href="/Abishek_Joel_E_Resume.pdf"
+              download="Abishek_Joel_E_Resume.pdf"
               className="px-5 py-2.5 rounded-lg bg-transparent hover:bg-white/5 text-zinc-400 hover:text-zinc-100 font-display text-xs flex items-center gap-2 border border-transparent hover:border-zinc-800/40 transition-all"
               id="cta-view-resume-link"
             >

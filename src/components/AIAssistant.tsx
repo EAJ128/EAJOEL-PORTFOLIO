@@ -68,7 +68,7 @@ export default function AIAssistant() {
 
     // 6. Resume
     if (q.includes('resume') || q.includes('cv') || q.includes('download')) {
-      return "You can download his formatted professional resume by scrolling down to the CV section and clicking the 'Download CV' action button. It will instantly compile a clean text export!";
+      return "You can download his formatted professional resume by scrolling down to the CV section and clicking the 'Download Resume' action button. It will instantly compile a clean text export!";
     }
 
     // Default Fallback
