@@ -199,3 +199,35 @@ h1.text-gradient,
 h1 .text-gradient {
   filter: drop-shadow(2px 0 rgba(0, 150, 255, 0.45)) drop-shadow(-2px 0 rgba(0, 240, 255, 0.55));
 }
+
+/* Animated GitHub and LinkedIn icons */
+a[href*="github.com"] > svg,
+a[href*="linkedin.com/in"] > svg {
+  animation: social-bob 2.4s ease-in-out infinite;
+  transition: scale 0.25s, rotate 0.4s, filter 0.25s;
+}
+
+a[href*="linkedin.com/in"] > svg {
+  animation-delay: -1.2s;
+}
+
+a[href*="github.com"]:hover > svg,
+a[href*="linkedin.com/in"]:hover > svg {
+  scale: 1.35;
+  rotate: 360deg;
+  color: #22d3ee;
+  filter: drop-shadow(0 0 6px #22d3ee);
+}
+
+@keyframes social-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a[href*="github.com"] > svg,
+  a[href*="linkedin.com/in"] > svg {
+    animation: none;
+    transition: none;
+  }
+}
