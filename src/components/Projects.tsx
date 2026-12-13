@@ -39,10 +39,10 @@ export default function Projects() {
           </div>
         </div>
 
-        <div ref={track} data-lenis-prevent-horizontal className="flex gap-6 overflow-x-auto snap-x snap-mandatory py-3 px-2">
+        <div ref={track} data-lenis-prevent-horizontal className="flex gap-6 overflow-x-auto snap-x snap-mandatory py-10 px-6 -mx-4">
           {PROJECT_LINKS.map((p) => (
             <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer"
-              className="snap-start shrink-0 w-[85%] sm:w-[60%] lg:w-[46%] glass overflow-hidden hover:border-cyan-400 transition-colors">
+              className="snap-start shrink-0 w-[85%] sm:w-[60%] lg:w-[46%] project-card glass overflow-hidden">
               <Preview src={p.image} name={p.name} />
               <div className="p-5 flex items-start justify-between gap-3">
                 <div>
