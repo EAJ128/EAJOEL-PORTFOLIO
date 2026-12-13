@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Skills from './components/Skills';
+import Projects from './components/Projects';
 
 import Resume from './components/Resume';
 import Contact from './components/Contact';
@@ -23,7 +23,7 @@ export default function App() {
       // Show/hide scroll top button
       setShowScrollTop(window.scrollY > 400);
 
-      const sections = ['home', 'skills', 'projects', 'resume', 'contact'];
+      const sections = ['home', 'projects', 'resume', 'contact'];
       const scrollPosition = window.scrollY + 120; // offset
 
       for (const section of sections) {
@@ -105,7 +105,7 @@ export default function App() {
         />
 
         {/* Skills Section */}
-        <Reveal><Skills /></Reveal>
+        <Reveal><Projects /></Reveal>
 
 
 
