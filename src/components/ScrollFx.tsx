@@ -1,4 +1,5 @@
 import { ReactNode, useEffect, useRef } from 'react';
+import Lenis from 'lenis';
 import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 
 /** Progress beam on scroll, plus a light and crosshair that follow the mouse and lock onto links and buttons. */
@@ -7,6 +8,13 @@ export function ScrollLight() {
   const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 20 });
   const light = useRef<HTMLDivElement>(null);
   const reticle = useRef<HTMLDivElement>(null);
+
+  // Eased mouse-wheel scrolling
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const lenis = new Lenis({ autoRaf: true, lerp: 0.09 });
+    return () => lenis.destroy();
+  }, []);
 
   useEffect(() => {
     if (!window.matchMedia('(pointer: fine)').matches) return;
@@ -65,8 +73,8 @@ export function Reveal({ children }: { children: ReactNode }) {
   if (reduce) return <>{children}</>;
   return (
     <motion.div
-      initial={{ opacity: 0, y: 70, filter: 'blur(8px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' } }}
+      initial={{ opacity: 0, y: 70 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
       transition={{ duration: 0.8, ease: 'easeOut' }}
     >
