@@ -1,72 +1,7 @@
-import { useState } from 'react';
-import { motion } from 'motion/react';
-import { Download, FileText, CheckCircle, GraduationCap, Briefcase, Award, Loader2 } from 'lucide-react';
+import { Download, FileText, GraduationCap, Briefcase, Award } from 'lucide-react';
 import { PERSONAL_INFO } from '../data';
 
 export default function Resume() {
-  const [downloading, setDownloading] = useState(false);
-  const [downloaded, setDownloaded] = useState(false);
-
-  const handleResumeDownload = () => {
-    setDownloading(true);
-    
-    // Simulate compilation of resume bytes
-    setTimeout(() => {
-      setDownloading(false);
-      setDownloaded(true);
-      
-      // Trigger a direct download of a beautiful formatted Markdown/HTML Resume representation
-      const resumeContent = `
-=========================================
-ABISHEK JOEL E - FULL STACK DEVELOPER CV
-=========================================
-Email: ${PERSONAL_INFO.email}
-LinkedIn: ${PERSONAL_INFO.linkedin}
-GitHub: ${PERSONAL_INFO.github}
-Location: ${PERSONAL_INFO.location}
-
-SUMMARY:
-A passionate, results-driven Full Stack Developer specialized in crafting robust 
-end-to-end architectures, modern React interfaces, secure API layouts, and database schemas.
-
-EDUCATION:
-- ${PERSONAL_INFO.education[0].degree}
-  Institution: ${PERSONAL_INFO.education[0].institution}
-  Period: ${PERSONAL_INFO.education[0].period}
-  Grade: ${PERSONAL_INFO.education[0].grade}
-
-WORK EXPERIENCE:
-${PERSONAL_INFO.experience.map(exp => `
-- ${exp.role} | ${exp.company}
-  Period: ${exp.period}
-  Summary: ${exp.description}
-  Key Deliverables:
-  * Built dynamic components with optimized state lifecycles.
-  * Formulated highly responsive layout systems.
-  * Conducted query diagnostics and schema migrations.
-`).join('\n')}
-
-TECHNICAL SKILLS:
-- Languages: TypeScript, JavaScript, SQL (Postgres), HTML5, CSS3, JSON
-- Frameworks/Libraries: React 18/19, Express.js, Node.js, Tailwind CSS, Motion
-- Dev Tools: Git, GitHub, Docker, Redis, Firebase, Vite, Postman, Jest
-      `;
-      
-      const blob = new Blob([resumeContent.trim()], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'Abishek_Joel_E_Resume.txt';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-
-      // Reset checked success status after some time
-      setTimeout(() => setDownloaded(false), 4000);
-    }, 1500);
-  };
-
   return (
     <section id="resume" className="py-24 bg-[#020617] relative overflow-hidden">
       {/* Visual background lights */}
@@ -97,34 +32,16 @@ TECHNICAL SKILLS:
               <span className="font-mono text-xs font-semibold text-zinc-300">ABISHEK_JOEL</span>
             </div>
 
-            {/* Premium Download Action Trigger button */}
-            <button
-              onClick={handleResumeDownload}
-              disabled={downloading}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded-lg font-display text-xs font-semibold tracking-wide transition-all cursor-pointer ${
-                downloaded
-                  ? 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                  : 'bg-white/10 hover:bg-white/15 text-blue-400 border border-white/10 hover:scale-[1.02] active:scale-95'
-              }`}
+            {/* Resume PDF download */}
+            <a
+              href="/Abishek_Joel_E_Resume.pdf"
+              download="Abishek_Joel_E_Resume.pdf"
+              className="flex items-center gap-2 px-4 py-1.5 rounded-lg font-display text-xs font-semibold tracking-wide transition-all cursor-pointer bg-white/10 hover:bg-white/15 text-blue-400 border border-white/10 hover:scale-[1.02] active:scale-95"
               id="resume-download-btn"
             >
-              {downloading ? (
-                <>
-                  <Loader2 size={13} className="animate-spin" />
-                  <span>Compiling...</span>
-                </>
-              ) : downloaded ? (
-                <>
-                  <CheckCircle size={13} className="animate-bounce" />
-                  <span>Downloaded!</span>
-                </>
-              ) : (
-                <>
-                  <Download size={13} />
-                  <span>Download CV</span>
-                </>
-              )}
-            </button>
+              <Download size={13} />
+              <span>Download Resume</span>
+            </a>
           </div>
 
           {/* Simulated Printed Document layout */}
