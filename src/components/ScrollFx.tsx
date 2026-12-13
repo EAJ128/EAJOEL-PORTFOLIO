@@ -48,12 +48,12 @@ export function ScrollLight() {
     };
 
     window.addEventListener('pointermove', move);
-    window.addEventListener('scroll', schedule);
+    window.addEventListener('scroll', schedule, true);
     document.documentElement.addEventListener('pointerleave', leave);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('pointermove', move);
-      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('scroll', schedule, true);
       document.documentElement.removeEventListener('pointerleave', leave);
     };
   }, []);

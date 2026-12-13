@@ -22,7 +22,7 @@ export default function Navbar({ activeSection, setActiveSection }: NavbarProps)
 
   const navItems = [
     { id: 'home', label: 'Home', icon: Code2 },
-    { id: 'skills', label: 'Skills', icon: Layers },,
+    { id: 'projects', label: 'Projects', icon: Layers },
     { id: 'resume', label: 'Resume', icon: FileText },
     { id: 'contact', label: 'Contact', icon: Mail },
   ];
