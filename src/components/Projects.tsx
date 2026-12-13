@@ -27,7 +27,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="min-h-screen flex items-center py-24 bg-[#020617] relative overflow-hidden">
-      <div className="w-full max-w-7xl mx-auto px-6 relative z-10">
+      <div className="w-full max-w-6xl mx-auto px-6 relative z-10">
         <div className="flex items-end justify-between gap-4 mb-10">
           <div>
             <h2 className="font-mono text-xs text-blue-400 font-bold tracking-[0.3em] uppercase mb-2">My work</h2>

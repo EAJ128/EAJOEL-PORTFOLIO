@@ -119,7 +119,7 @@ export default function App() {
 
       {/* Elegant minimalist structural footer */}
       <footer className="py-12 bg-zinc-950 border-t border-zinc-900 text-center" id="main-footer">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10px] text-zinc-500">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10px] text-zinc-500">
           
           
 
