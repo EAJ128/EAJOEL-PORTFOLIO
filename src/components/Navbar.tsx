@@ -32,7 +32,7 @@ export default function Navbar({ activeSection, setActiveSection }: NavbarProps)
     setActiveSection(id);
     const element = document.getElementById(id);
     if (element) {
-      const offset = 80; // height of fixed navbar
+      const offset = id === 'projects' ? 0 : 80; // height of fixed navbar
       const bodyRect = document.body.getBoundingClientRect().top;
       const elementRect = element.getBoundingClientRect().top;
       const elementPosition = elementRect - bodyRect;

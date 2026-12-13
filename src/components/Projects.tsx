@@ -26,14 +26,14 @@ export default function Projects() {
   const arrow = 'p-2 glass text-cyan-400 cursor-pointer';
 
   return (
-    <section id="projects" className="py-24 bg-[#020617] relative overflow-hidden">
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
+    <section id="projects" className="min-h-screen flex items-center py-24 bg-[#020617] relative overflow-hidden">
+      <div className="w-full max-w-7xl mx-auto px-6 relative z-10">
         <div className="flex items-end justify-between gap-4 mb-10">
           <div>
             <h2 className="font-mono text-xs text-blue-400 font-bold tracking-[0.3em] uppercase mb-2">My work</h2>
             <h3 className="font-display font-bold text-3xl sm:text-4xl text-gradient tracking-tight">Projects</h3>
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 lg:hidden">
             <button type="button" onClick={() => slide(-1)} className={arrow} aria-label="Previous project"><ChevronLeft size={18} /></button>
             <button type="button" onClick={() => slide(1)} className={arrow} aria-label="Next project"><ChevronRight size={18} /></button>
           </div>
@@ -42,7 +42,7 @@ export default function Projects() {
         <div ref={track} data-lenis-prevent-horizontal className="flex gap-6 overflow-x-auto snap-x snap-mandatory py-10 px-6 -mx-4">
           {PROJECT_LINKS.map((p) => (
             <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer"
-              className="snap-start shrink-0 w-[85%] sm:w-[60%] lg:w-[46%] project-card glass overflow-hidden">
+              className="snap-start shrink-0 w-[85%] sm:w-[60%] lg:w-auto lg:flex-1 lg:min-w-0 project-card glass overflow-hidden">
               <Preview src={p.image} name={p.name} />
               <div className="p-5 flex items-start justify-between gap-3">
                 <div>
