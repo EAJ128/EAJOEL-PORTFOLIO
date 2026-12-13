@@ -43,6 +43,24 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Keep the address bar clean: in-page links scroll without adding #section
+  useEffect(() => {
+    const clean = () => history.replaceState(null, '', window.location.pathname + window.location.search);
+    const handleClick = (e: MouseEvent) => {
+      const link = (e.target as Element).closest('a[href^="#"]');
+      if (!link) return;
+      e.preventDefault();
+      document.getElementById(link.getAttribute('href')!.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+    };
+    // Old shared links such as /#contact still land on the section
+    if (window.location.hash) {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+      clean();
+    }
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  }, []);
+
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
