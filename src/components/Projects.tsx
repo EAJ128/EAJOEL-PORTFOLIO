@@ -6,6 +6,7 @@ const PROJECT_LINKS = [
   { name: 'ORION', tag: 'Finds better routes using weather conditions and keeps drivers safer', url: 'https://orion-logistics-route.vercel.app/', image: '/images/projects/orion.jpg' },
   { name: 'VEDHA MIND', tag: 'Ayurvedic medicine patent and licensing help, with confidential research storage', url: 'https://vedha-mind.vercel.app/', image: '/images/projects/vedha-mind.jpg' },
   { name: 'PRODUCTIVE HUB', tag: 'Tracks your workouts, reading and coding to keep each day productive', url: 'https://eaj-productive-focus-hub.vercel.app/', image: '/images/projects/productive-hub.jpg' },
+  { name: 'FISH LOGISTICS', tag: 'Sea forecasts, safety alerts and a seafood marketplace for fishing communities, in English and Tamil', url: 'https://fish-logistics.vercel.app/', image: '/images/projects/fish-logistics.jpg' },
 ];
 
 function Preview({ src, name }: { src: string; name: string }) {
