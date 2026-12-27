@@ -96,7 +96,7 @@ export default function App() {
       />
 
       {/* Main Page scroll elements container */}
-      <main className="relative z-10">
+      <main className="relative">
         
         {/* Home / Hero Section */}
         <Hero 
